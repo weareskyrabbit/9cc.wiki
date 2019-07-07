@@ -57,3 +57,25 @@ Welcome to the 9cc wiki!
 |         | base address       | RBP     |
 |         | local variables    |         |
 | low     | temporal variables | RSP     |
+
+| executable file | contents |  
+|:---------------:|:--------:|  
+| header          | offset, entry |  
+| data segment    | constant, address (of global and procedure) |  
+| text segment    ||  
+```c
+int a = 3;
+char b[] = "foobar";
+int *c = &a;
+char *d = b + 3;
+```
+```assembly
+a:
+  .long 3
+b:
+  .ascii "foobar\0"
+c:
+  .quad a
+d:
+  .quad b + 3
+```
